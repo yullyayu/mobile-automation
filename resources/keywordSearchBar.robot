@@ -57,3 +57,16 @@ Verify Text Search Bar
     [Arguments]    ${expected}
     ${value}=   Get Text    ${textFieldSearchBarPage}
     Should Be Equal    ${value}    ${expected}
+
+Tap Clear Button On Search Bar
+    Wait Until Element Is Visible    ${clearTextSearchBarPage}    5
+    Click Element    ${clearTextSearchBarPage}
+    Wait Until Element Is Visible   ${cancelBtnSearchBarPage}
+    Click Element   ${cancelBtnSearchBarPage}
+    Sleep   2
+    Capture Page Screenshot
+    Verify Search Bar Should Be Empty
+
+Verify Search Bar Should Be Empty
+    ${value}=    Get Text    ${textFieldSearchBarPage}
+    Should Be Empty    ${value}
