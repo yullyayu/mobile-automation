@@ -1,10 +1,8 @@
 *** Settings ***
 Resource       ../resources/keywordBase.robot
 Resource       ../resources/keywordSearchBar.robot
-
 Test Setup  Apps Setup
 Test Teardown    Close All Applications
-
 
 *** Test Cases ***
 Verify Main Categories On The Home Screen
